@@ -65,3 +65,21 @@ rfm = pd.DataFrame({
 # Preview the RFM table and print summary statistics
 print(rfm.head())
 print(rfm.describe())
+
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+
+# 10. Standardize RFM features so Recency, Monetary, and Frequency have mean 0 and std 1
+scaler = StandardScaler()
+rfm_scaled = scaler.fit_transform(rfm)
+print(rfm_scaled[:5])
+
+# 11. Segment customers into 3 clusters using K-Means
+model = KMeans(n_clusters=3, random_state=42)
+labels = model.fit_predict(rfm_scaled)
+print(labels[:10])
+
+# 12. Attach cluster labels to the RFM table and compute median profiles per cluster
+segmented = rfm.assign(Cluster=labels)
+cluster_profiles = segmented.groupby("Cluster").median()
+print(cluster_profiles.round(2))
