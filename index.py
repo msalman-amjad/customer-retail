@@ -88,3 +88,30 @@ print("4-group score:", round(silhouette_score(rfm_scaled, labels_4), 3))
 segmented_4 = rfm.assign(Cluster=labels_4)
 print(segmented_4.groupby("Cluster").size())
 print(segmented_4.groupby("Cluster").median().round(2))
+
+# map cluster IDs to readable customer segments
+segment_names = {
+    0: "Occasional buyers",
+    1: "Inactive buyers",
+    2: "Top spenders",
+    3: "Active repeat buyers",
+}
+
+segmented_4['Segment']=segmented_4['Cluster'].map(segment_names)
+print(segmented_4[['Cluster','Segment']].head())
+
+from pathlib import Path
+import joblib
+
+# bundle the model, scaler, and metadata together for reuse
+model_bundle={
+    "model": model_4,
+    "scaler": scaler,
+    "feature_columns": rfm.columns.tolist(),
+    "segment_names": segment_names,
+}
+
+# save alongside this script so inference doesn't need retraining
+model_path = Path(__file__).with_name("retail_model.joblib")
+joblib.dump(model_bundle, model_path)
+print("Saved model to:", model_path)
