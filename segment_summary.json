@@ -1,0 +1,34 @@
+[
+  {
+    "Cluster":0,
+    "Segment":"Occasional buyers",
+    "customer_count":3060,
+    "median_days_since_purchase":33.0,
+    "median_orders":3.0,
+    "median_spend":826.81
+  },
+  {
+    "Cluster":1,
+    "Segment":"Inactive buyers",
+    "customer_count":1061,
+    "median_days_since_purchase":244.0,
+    "median_orders":1.0,
+    "median_spend":309.8
+  },
+  {
+    "Cluster":2,
+    "Segment":"Top spenders",
+    "customer_count":13,
+    "median_days_since_purchase":2.0,
+    "median_orders":63.0,
+    "median_spend":117379.63
+  },
+  {
+    "Cluster":3,
+    "Segment":"Active repeat buyers",
+    "customer_count":204,
+    "median_days_since_purchase":5.5,
+    "median_orders":19.0,
+    "median_spend":8037.73
+  }
+]
