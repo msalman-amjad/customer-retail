@@ -115,3 +115,16 @@ model_bundle={
 model_path = Path(__file__).with_name("retail_model.joblib")
 joblib.dump(model_bundle, model_path)
 print("Saved model to:", model_path)
+
+# summarize each segment's size and median RFM metrics, then export as json
+group_summary = segmented_4.groupby(["Cluster", "Segment"]).agg(
+    customer_count=("Recency", "size"),
+    median_days_since_purchase=("Recency", "median"),
+    median_orders=("frequency", "median"),
+    median_spend=("Monetory", "median"),
+).reset_index()
+
+summary_path = Path(__file__).with_name("segment_summary.json")
+group_summary.to_json(summary_path, orient="records", indent=2)
+
+print(group_summary)
