@@ -1,4 +1,3 @@
-from index import summary_path
 import json
 from pathlib import Path
 
