@@ -109,6 +109,29 @@
   .benefit-icon { @apply mb-4 grid size-11 place-items-center rounded-xl text-2xl leading-none font-semibold text-white; background: var(--benefit-ink); }
   .benefit-card h3 { @apply text-xl; }
   .benefit-card p { @apply mt-2 max-w-[40ch] text-sm leading-relaxed text-muted; }
+  .benefit-card, .playbook-card, .prediction-form, .prediction-result, .hero-example, .action-note {
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+  }
+  .prediction-form:focus-within, .prediction-result:focus-within {
+    border-color: #8eac9b;
+    box-shadow: 0 0 0 3px #267d5a18;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .benefit-card:hover, .playbook-card:hover {
+      border-color: color-mix(in srgb, var(--benefit-ink, var(--segment-color)) 55%, white);
+      box-shadow: 0 12px 26px -16px var(--benefit-ink, var(--segment-color));
+    }
+    .prediction-form:hover, .prediction-result:hover, .action-note:hover {
+      border-color: #8eac9b;
+    }
+    .hero-example:hover {
+      border-color: #e7f39a;
+      box-shadow: 0 12px 26px -12px #061f19;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .benefit-card:hover, .playbook-card:hover, .hero-example:hover { transform: translateY(-4px); }
+  }
   .site-footer { @apply mt-14 bg-canopy text-sm text-[#d2e6db] sm:mt-16; }
   .footer-grid { @apply grid gap-7 py-9 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10 md:py-11; }
   .footer-brand .wordmark { @apply text-white; }
