@@ -41,20 +41,32 @@ export function spendingFormat(currency) {
 export async function spendingInPounds(amount, currency) {
   if (currency === 'GBP') return amount
 
-  try {
-    const response = await fetch(`https://api.frankfurter.dev/v2/rate/${currency}/GBP`, {
-      signal: AbortSignal.timeout(8000),
-      credentials: 'omit',
-      referrerPolicy: 'no-referrer',
-    })
-    if (response.ok) {
-      const { base, quote, rate } = await response.json()
-      if (base === currency && quote === 'GBP' && Number.isFinite(rate) && rate > 0) {
-        return amount * rate
-      }
+  const code = currency.toLowerCase()
+  const onVercel = window.location.hostname.endsWith('.vercel.app')
+  const sources = [
+    {
+      url: onVercel ? `/api/rates/${currency}` : `https://api.frankfurter.dev/v2/rate/${currency}/GBP`,
+      readRate: data => data.base === currency && data.quote === 'GBP' ? data.rate : undefined,
+    },
+    {
+      url: onVercel ? `/api/rates-fallback/${code}.json` : `https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/${code}.json`,
+      readRate: data => data[code]?.gbp,
+    },
+  ]
+
+  for (const { url, readRate } of sources) {
+    try {
+      const response = await fetch(url, {
+        signal: AbortSignal.timeout(5000),
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+      })
+      if (!response.ok) continue
+      const rate = readRate(await response.json())
+      if (Number.isFinite(rate) && rate > 0) return amount * rate
+    } catch {
+      // Try the next rate source.
     }
-  } catch {
-    // The form keeps the entered details so the retailer can retry.
   }
 
   throw new Error("We couldn't get an exchange rate for this currency. Try again in a moment.")
