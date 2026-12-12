@@ -50,7 +50,7 @@ Example request body for `POST /predict`:
 ## Free deployment
 
 1. In Render, deploy the repository as a Blueprint using `render.yaml`. Set `CORS_ORIGINS` to the final HTTPS frontend origin, with additional origins separated by commas.
-2. In Vercel Hobby, import the same repository. Keep the root directory at the repository root so Vercel can read `vercel.json`. Select Node.js 22 or later and set `VITE_API_URL` to the Render service URL before deploying.
+2. In Vercel Hobby, import the same repository and select `frontend` as its Root Directory and Vite as its preset. Use Node.js 22.12 or later and set `VITE_API_URL` to the Render service URL before deploying.
 3. Open the Vercel URL, choose **Use example**, and select **Get recommendation** to verify that an assessment returns. FastAPI's OpenAPI docs are at `/docs` on Render.
 
 The campaign ideas are available while the backend wakes. An open page sends one GET request to `/health` on load and then every 15 minutes. Render can still spin down after 15 idle minutes, and browsers can delay background timers. The assessment displays a waiting message and supports retrying.
