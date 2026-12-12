@@ -9,6 +9,14 @@
     {
       "source": "/api/predict",
       "destination": "https://retail-lens-api.onrender.com/predict"
+    },
+    {
+      "source": "/api/rates/:currency",
+      "destination": "https://api.frankfurter.dev/v2/rate/:currency/GBP"
+    },
+    {
+      "source": "/api/rates-fallback/:currency.json",
+      "destination": "https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/:currency.json"
     }
   ]
 }
