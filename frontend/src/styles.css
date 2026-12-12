@@ -132,13 +132,15 @@
   @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
     .benefit-card:hover, .playbook-card:hover, .hero-example:hover { transform: translateY(-4px); }
   }
-  .site-footer { @apply mt-14 bg-canopy text-sm text-[#d2e6db] sm:mt-16; }
-  .footer-grid { @apply grid gap-7 py-9 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-10 md:py-11; }
+  .site-footer { @apply mt-12 bg-canopy text-sm text-[#d2e6db]; }
+  .site-footer > .shell { @apply py-6 lg:grid lg:grid-cols-[minmax(0,1fr)_auto_auto] lg:items-center lg:gap-x-8 lg:py-7; }
+  .footer-grid { @apply grid gap-3 lg:contents; }
   .footer-brand .wordmark { @apply text-white; }
-  .footer-brand p { @apply mt-3 max-w-[34ch] leading-relaxed; }
-  .footer-links a { @apply inline-flex min-h-11 items-center gap-1.5; }
-  .footer-bottom { @apply flex justify-end border-t border-white/25 py-3; }
-  .footer-top { @apply inline-flex min-h-9 items-center gap-2 font-semibold text-citrus; }
+  .footer-brand p { @apply mt-2 max-w-[38ch] leading-relaxed; }
+  .footer-links { @apply flex flex-wrap items-center gap-x-5 gap-y-0 lg:justify-center; }
+  .footer-links a { @apply inline-flex min-h-11 items-center font-semibold; }
+  .footer-bottom { @apply mt-2 border-t border-white/20 pt-2 lg:mt-0 lg:border-0 lg:pt-0; }
+  .footer-top { @apply inline-flex min-h-11 items-center gap-2 rounded-xl px-3 font-semibold text-citrus hover:bg-white/10; }
   .site-footer a:hover { @apply text-white underline underline-offset-4; }
   .site-footer a:focus-visible { outline-color: #f5d387; }
   @media (prefers-reduced-motion: reduce) {
