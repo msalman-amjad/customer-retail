@@ -1,4 +1,6 @@
-const apiUrl = (import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')).replace(/\/+$/, '')
+const useVercelProxy = window.location.hostname.endsWith('.vercel.app')
+const directApiUrl = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://127.0.0.1:8000' : '')
+const apiUrl = useVercelProxy ? '/api' : directApiUrl.replace(/\/+$/, '')
 
 export const liveApiConfigured = Boolean(apiUrl)
 
